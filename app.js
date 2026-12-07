@@ -1,5 +1,5 @@
 // Facebook 專頁 username（例如 "silverbook.hk"）；留空就唔顯示 Facebook 私訊掣
-const FB_PAGE = "";
+const FB_PAGE = "silverbook.hk";
 
 (() => {
   const $ = (s) => document.querySelector(s);
