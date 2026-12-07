@@ -1,4 +1,4 @@
-// 本地預覽：用 Chrome DevTools Protocol 行一次流程，影每一版（node og/shot.mjs）
+// 本地預覽：以 Chrome DevTools Protocol 執行一次完整流程，並為每一頁截圖（node og/shot.mjs）
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 
@@ -33,7 +33,7 @@ const fullPage = async () => {
 };
 const results = {};
 
-// em: ["mon", 月數] / ["pct", 百分比掣] / ["pctIn", 自己填百分比] / ["amt", 萬]
+// em: ["mon", 月數] / ["pct", 百分比按鈕] / ["pctIn", 自行輸入百分比] / ["amt", 萬]
 const pickEm = async ([how, v]) => {
   const method = how === "pctIn" ? "pct" : how;
   await c(`[data-for="emMethod"] [data-v="${method}"]`);

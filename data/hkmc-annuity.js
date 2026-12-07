@@ -1,4 +1,4 @@
-// 香港年金計劃：每 HK$1,000,000 整付保費嘅保證每月年金（男, 女），按投保年齡
+// 香港年金計劃：每 HK$1,000,000 整付保費的保證每月年金（男, 女），按投保年齡
 // 來源：https://www.hkmca.hk/chi/files/LAS60_Example_of_Guaranteed_Monthly_Annuity_Payment_Table_Chi.pdf
 window.HKMC_ANNUITY = {
   source: "https://www.hkmca.hk/chi/files/LAS60_Example_of_Guaranteed_Monthly_Annuity_Payment_Table_Chi.pdf",
