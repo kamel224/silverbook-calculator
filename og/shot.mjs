@@ -24,18 +24,38 @@ const shot = async (name) => {
   writeFileSync(`/tmp/rc-shots/${name}.png`, Buffer.from(data, "base64"));
 };
 
-await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-await send("Page.navigate", { url: process.argv[2] || "http://localhost:8790/" });
-await sleep(1200);
+const URL = process.argv[2] || "http://localhost:8790/";
 const c = (s) => ev(`document.querySelector('${s}').click()`);
-await shot("0");
-await c('[data-go="1"]'); await c('[data-for="assets"] [data-v="300"]'); await shot("1");
-await c('[data-next="1"]'); await shot("2");
-await c('[data-next="2"]'); await c('[data-for="spend"] [data-v="12000"]'); await shot("3");
-await c('[data-next="3"]'); await c('[data-for="income"] [data-v="4345"]'); await shot("4");
-await c('[data-next="4"]'); await c('[data-for="sex"] [data-v="m"]'); await shot("5");
-await c('[data-next="5"]');
-const { contentSize } = await send("Page.getLayoutMetrics");
-await send("Emulation.setDeviceMetricsOverride", { width: 390, height: Math.ceil(contentSize.height), deviceScaleFactor: 2, mobile: true });
-await shot("6");
+const type = (sel, v) => ev(`(() => { const el = document.querySelector('${sel}'); el.value = '${v}'; el.dispatchEvent(new Event('input')); })()`);
+const fullPage = async () => {
+  const { contentSize } = await send("Page.getLayoutMetrics");
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: Math.ceil(contentSize.height), deviceScaleFactor: 2, mobile: true });
+};
+const results = {};
+
+// 主流程：300 萬、1/4、$12,000、長生津、先生、65 歲（每一版都影）
+const run = async (name, { assets, pct, spend, income, sex, age }, every = false) => {
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await send("Page.navigate", { url: URL });
+  await sleep(1200);
+  if (every) await shot("0");
+  await c('[data-go="1"]'); await type("#assets", assets); if (every) await shot("1");
+  await c('[data-next="1"]'); await c(`[data-for="pct"] [data-v="${pct}"]`); if (every) await shot("2");
+  await c('[data-next="2"]'); await type("#spend", spend); if (every) await shot("3");
+  await c('[data-next="3"]'); await type("#income", income); if (every) await shot("4");
+  await c('[data-next="4"]'); await c(`[data-for="sex"] [data-v="${sex}"]`); if (every) await shot("5");
+  await c('[data-next="5"]'); await type("#age", age); if (every) await shot("6");
+  await c('[data-next="6"]');
+  await sleep(300);
+  await fullPage();
+  await shot(every ? "7" : name);
+  const { result } = await ev(`({ b: document.querySelector('#r-b').innerText, g: document.querySelector('#r-g').innerText, gp: document.querySelector('#r-g-p').innerText, c: document.querySelector('#r-c').innerText, note: document.querySelector('#r-g-note').innerText, head: document.querySelector('#r-head').innerText, wa: decodeURIComponent(document.querySelector('#share-wa').href.split('text=')[1]), fbHidden: document.querySelector('#dm-fb').hidden })`);
+  results[name] = result.value;
+};
+
+await run("m65", { assets: 300, pct: 0.25, spend: 12000, income: 4345, sex: "m", age: 65 }, true);
+await run("f70", { assets: 300, pct: 0.3, spend: 15000, income: 0, sex: "f", age: 70 });
+await run("m55", { assets: 200, pct: 0.25, spend: 10000, income: 0, sex: "m", age: 55 });
+await run("f88", { assets: 800, pct: 0.25, spend: 40000, income: 0, sex: "f", age: 88 });
+console.log(JSON.stringify(results, null, 2));
 ws.close(); chrome.kill();

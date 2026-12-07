@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>退休資產分配表｜銀髮安心簿</title>
-  <meta name="description" content="答 5 條簡單問題，3 分鐘計清楚：醫療要留幾多、年金要幾多、可以畀仔女幾多。" />
+  <meta name="description" content="答 6 條簡單問題，3 分鐘計清楚：醫療要留幾多、年金要幾多、可以畀仔女幾多。" />
   <meta property="og:title" content="退休資產分配表｜3 分鐘計清楚" />
-  <meta property="og:description" content="醫療要留幾多？年金要幾多？可以畀仔女幾多？答 5 條問題就計到。" />
+  <meta property="og:description" content="醫療要留幾多？年金要幾多？可以畀仔女幾多？答 6 條問題就計到。" />
   <meta property="og:image" content="https://kamel224.github.io/silverbook-calculator/og.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FAF6EF" />
@@ -24,7 +24,7 @@
     <section class="step on" data-step="0">
       <img class="me" src="assets/avatar.png" alt="" />
       <h1>退休資產<br><span class="hl">分配表</span></h1>
-      <p class="lead">答 <b>5 條</b>簡單問題，<br>3 分鐘幫你計清楚：</p>
+      <p class="lead">答 <b>6 條</b>簡單問題，<br>3 分鐘幫你計清楚：</p>
       <ul class="ticks">
         <li>醫療要留幾多</li>
         <li>每月「終身糧」要幾多本金</li>
@@ -36,7 +36,7 @@
 
     <!-- 1 總資產 -->
     <section class="step" data-step="1">
-      <div class="q-no">第 1 題 / 共 5 題</div>
+      <div class="q-no">第 1 題 / 共 6 題</div>
       <h2>你而家<span class="hl">總共</span>有幾多錢？</h2>
       <p class="hint">銀行存款、定期、股票、基金、強積金，全部加埋。<br>唔使計層樓。</p>
       <div class="field"><input id="assets" inputmode="decimal" placeholder="例如 300" /><span class="unit">萬</span></div>
@@ -51,7 +51,7 @@
 
     <!-- 2 醫療預留 -->
     <section class="step" data-step="2">
-      <div class="q-no">第 2 題 / 共 5 題</div>
+      <div class="q-no">第 2 題 / 共 6 題</div>
       <h2>預留幾多做<span class="hl">醫療錢</span>？</h2>
       <p class="hint">睇私家醫生、做手術、突發要用錢。<br>建議留總數嘅 <b>1/4 至 3 成</b>，呢筆錢唔好郁。</p>
       <div class="choices" data-for="pct">
@@ -63,7 +63,7 @@
 
     <!-- 3 每月開支 -->
     <section class="step" data-step="3">
-      <div class="q-no">第 3 題 / 共 5 題</div>
+      <div class="q-no">第 3 題 / 共 6 題</div>
       <h2>每個月<span class="hl">基本生活</span>使幾多？</h2>
       <p class="hint">食飯買餸、水電煤管理費、搭車覆診、日用品。</p>
       <div class="field"><span class="unit pre">$</span><input id="spend" inputmode="numeric" placeholder="例如 12000" /><span class="unit">每月</span></div>
@@ -83,7 +83,7 @@
 
     <!-- 4 固定收入 -->
     <section class="step" data-step="4">
-      <div class="q-no">第 4 題 / 共 5 題</div>
+      <div class="q-no">第 4 題 / 共 6 題</div>
       <h2>每個月有冇<span class="hl">固定收入</span>？</h2>
       <p class="hint">例如長生津、長俸、穩定收息、租金。<br>冇就揀「冇」。</p>
       <div class="field"><span class="unit pre">$</span><input id="income" inputmode="numeric" placeholder="0" /><span class="unit">每月</span></div>
@@ -96,18 +96,33 @@
 
     <!-- 5 性別 -->
     <section class="step" data-step="5">
-      <div class="q-no">第 5 題 / 共 5 題</div>
+      <div class="q-no">第 5 題 / 共 6 題</div>
       <h2>你係<span class="hl">先生</span>定<span class="hl">太太</span>？</h2>
-      <p class="hint">女士平均長壽啲，買同樣嘅終身糧要多啲本金。</p>
+      <p class="hint">女士平均長壽啲，同一筆本金，每月派得少啲。</p>
       <div class="choices" data-for="sex">
         <button type="button" data-v="m"><b>先生</b><span>男</span></button>
         <button type="button" data-v="f"><b>太太</b><span>女</span></button>
       </div>
-      <nav class="nav"><button class="btn ghost" data-go="4" type="button">← 上一題</button><button class="btn main" data-next="5" type="button">睇結果 →</button></nav>
+      <nav class="nav"><button class="btn ghost" data-go="4" type="button">← 上一題</button><button class="btn main" data-next="5" type="button">下一題 →</button></nav>
     </section>
 
-    <!-- 6 結果 -->
+    <!-- 6 年齡 -->
     <section class="step" data-step="6">
+      <div class="q-no">第 6 題 / 共 6 題</div>
+      <h2>你今年<span class="hl">幾多歲</span>？</h2>
+      <p class="hint">「香港年金計劃」按買嗰陣嘅歲數計，<br>越遲買，每月派得越多。</p>
+      <div class="field"><input id="age" inputmode="numeric" placeholder="例如 65" /><span class="unit">歲</span></div>
+      <div class="chips c3" data-for="age">
+        <button type="button" data-v="60">60 歲</button><button type="button" data-v="65">65 歲</button>
+        <button type="button" data-v="70">70 歲</button><button type="button" data-v="75">75 歲</button>
+        <button type="button" data-v="80">80 歲</button>
+      </div>
+      <p class="echo" id="age-echo"></p>
+      <nav class="nav"><button class="btn ghost" data-go="5" type="button">← 上一題</button><button class="btn main" data-next="6" type="button">睇結果 →</button></nav>
+    </section>
+
+    <!-- 7 結果 -->
+    <section class="step" data-step="7">
       <div class="q-no">你嘅退休資產分配</div>
       <div class="big" id="r-head"></div>
 
@@ -119,7 +134,8 @@
       <div class="jar j2">
         <div class="jar-ic"><span>2</span></div>
         <div class="jar-t"><div class="jar-n">終身糧（年金）本金</div><div class="jar-v" id="r-g"></div>
-          <p id="r-g-p"></p></div>
+          <p id="r-g-p"></p>
+          <ul class="gnote" id="r-g-note" hidden></ul></div>
       </div>
       <div class="jar j3">
         <div class="jar-ic"><span>3</span></div>
@@ -130,8 +146,11 @@
       <div class="warn" id="r-warn" hidden></div>
 
       <div class="cta">
-        <p class="cta-t">想有人幫你睇吓條數啱唔啱？</p>
-        <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">私訊 @silverbook.hk</a>
+        <p class="cta-t">想比較吓<span class="hl">保險公司年金</span>同<span class="hl">自願醫保</span>？</p>
+        <p class="cta-s">或者想有專人幫你計多次？<br>按下面個掣私訊我，幫你查詢、比較。</p>
+        <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">IG 私訊我</a>
+        <a class="btn fb" id="dm-fb" href="#" target="_blank" rel="noopener" hidden>Facebook 私訊我</a>
+        <p class="note tight">計算結果只供參考，唔係投保建議。</p>
         <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp 傳畀仔女睇</a>
         <a class="btn ghost" href="https://www.instagram.com/silverbook.hk/" target="_blank" rel="noopener">追蹤「銀髮安心簿」</a>
         <button class="btn ghost" data-go="1" type="button">再計一次</button>
@@ -141,10 +160,11 @@
       <details class="facts">
         <summary>計法同政策速查</summary>
         <ul>
-          <li><b>計法：</b>可規劃錢 = 總數 − 醫療錢。每月缺口 = 生活費 − 固定收入。年金本金以 65 歲投保「香港年金計劃」估算：先生每月缺口 × 207（年派發率約 5.8%），太太 × 226（約 5.3%）。</li>
+          <li><b>計法：</b>可規劃錢 = 總數 − 醫療錢。每月缺口 = 生活費 − 固定收入。年金本金 = 每月缺口 ÷（每 100 萬每月保證派幾多 ÷ 100 萬）。派發額跟「香港年金計劃」官方保證每月年金表，按投保歲數（60–85 歲）同性別，例如 65 歲先生每 100 萬每月派 $5,800。<a href="https://www.hkmca.hk/chi/files/LAS60_Example_of_Guaranteed_Monthly_Annuity_Payment_Table_Chi.pdf" target="_blank" rel="noopener">睇官方派發表</a></li>
           <li><b>長生津：</b>每月 $4,345；單身資產上限 $415,000、每月入息上限 $10,900；夫婦資產上限 $630,000、入息上限 $16,680。</li>
           <li><b>年金唔計資產：</b>合資格年金嘅已繳保費唔計入社署資產審查，只係每月派發計入息；自住物業亦豁免。</li>
           <li><b>香港年金計劃：</b>60 歲或以上永久居民可投保，保費 5 萬至 500 萬，終身每月派錢；早走有 105% 已繳保費身故保障。</li>
+          <li><b>年金都可以應急睇病：</b>香港年金計劃容許為醫療開支特別提取保費餘額，終身上限 100 萬。</li>
         </ul>
         <p class="note">以上只供初步參考，唔係投資建議。年金派發率同津貼資格以官方最新公布為準。</p>
       </details>
@@ -152,6 +172,7 @@
   </main>
 
   <footer class="foot">© 銀髮安心簿 · IG <a href="https://www.instagram.com/silverbook.hk/" target="_blank" rel="noopener">@silverbook.hk</a></footer>
+  <script src="data/hkmc-annuity.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
