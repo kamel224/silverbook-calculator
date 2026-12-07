@@ -12,7 +12,7 @@ const FB_PAGE = "silverbook.hk";
   const HK = window.HKMC_ANNUITY;
   const RESULT = 8;
   const TEXT_KEYS = ["sex", "emMethod"];
-  const RAW_KEYS = ["assets", "age", "emPct", "emAmt", "oop"];
+  const RAW_KEYS = ["assets", "age", "emPct", "emAmt"];
 
   if (FB_PAGE) $$(".dm-fb").forEach((a) => { a.href = "https://m.me/" + FB_PAGE; a.hidden = false; });
 
@@ -68,7 +68,9 @@ const FB_PAGE = "silverbook.hk";
       : "";
     $("#em-echo").textContent = E != null ? `應急資金：${money(E)}${how}` : "";
 
-    $("#oop-echo").textContent = state.oop != null ? `即 ${money(state.oop * 10000)}` : "";
+    $("#oop-echo").textContent = state.oop != null
+      ? `即 ${money(state.oop)}${state.oop > 0 && state.oop % 10000 === 0 ? `（${wan(state.oop)}）` : ""}`
+      : "";
 
     const a = state.age;
     $("#age-echo").textContent =
@@ -159,7 +161,7 @@ const FB_PAGE = "silverbook.hk";
   const result = () => {
     const A = state.assets * 10000;
     const E = emergency();
-    const O = state.oop * 10000;
+    const O = state.oop;
     const B = E + O;
     const C = A - B;
     const F = Math.max(state.spend - (state.income || 0), 0);

@@ -64,10 +64,10 @@ const run = async (name, { assets, spend, em, oop, income, sex, age }, every = f
   results[name] = result.value;
 };
 
-await run("m65", { assets: 300, spend: 12000, em: ["mon", 24], oop: 10, income: 4345, sex: "m", age: 65 }, true);
-await run("f70-pct", { assets: 300, spend: 15000, em: ["pct", 20], oop: 20, income: 0, sex: "f", age: 70 });
-await run("m55", { assets: 500, spend: 10000, em: ["amt", 30], oop: 5, income: 0, sex: "m", age: 55 });
-await run("f88-pctIn", { assets: 800, spend: 40000, em: ["pctIn", 12], oop: 30, income: 0, sex: "f", age: 88 });
-await run("m75-over", { assets: 50, spend: 10000, em: ["mon", 36], oop: 20, income: 0, sex: "m", age: 75 });
+await run("m65", { assets: 300, spend: 12000, em: ["mon", 24], oop: 100000, income: 4345, sex: "m", age: 65 }, true);
+await run("f70-pct", { assets: 300, spend: 15000, em: ["pct", 20], oop: 200000, income: 0, sex: "f", age: 70 });
+await run("m55", { assets: 500, spend: 10000, em: ["amt", 30], oop: 50000, income: 0, sex: "m", age: 55 });
+await run("f88-pctIn", { assets: 800, spend: 40000, em: ["pctIn", 12], oop: 25000, income: 0, sex: "f", age: 88 });
+await run("m75-over", { assets: 50, spend: 10000, em: ["mon", 36], oop: 200000, income: 0, sex: "m", age: 75 });
 console.log(JSON.stringify(results, null, 2));
 ws.close(); chrome.kill();
