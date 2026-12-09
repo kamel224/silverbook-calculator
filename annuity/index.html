@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>年金對比懶人包｜銀髮安心簿</title>
+  <meta name="description" content="政府香港年金計劃與私營即期年金點樣揀？每 100 萬每月派發多少？為父母把部分積蓄轉成每月收入的懶人包。" />
+  <meta property="og:title" content="年金對比懶人包｜每 100 萬每月派發多少？" />
+  <meta property="og:description" content="香港年金計劃與私營即期年金一頁看清：派發金額、投保條件、適合人士。" />
+  <meta property="og:image" content="https://kamel224.github.io/silverbook-calculator/annuity/og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAF6EF" />
+  <link rel="icon" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="annuity.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="bk"></span>銀髮安心簿</div>
+    <button class="fontbtn" id="fontbtn" type="button" aria-label="放大字體">字<b>大</b></button>
+  </header>
+
+  <main class="pack">
+    <section class="hero">
+      <img class="me" src="../assets/avatar.png" alt="" />
+      <div class="q-no">年金對比懶人包</div>
+      <h1>把老本<br>變成<span class="hl">月糧</span></h1>
+      <p class="lead">香港年金計劃與私營即期年金，每 100 萬每月派發多少？應如何選擇？</p>
+      <nav class="toc">
+        <a href="#calc">① 每月可收多少</a>
+        <a href="#why">② 為何年金可保護老本</a>
+        <a href="#compare">③ 政府與私營對比</a>
+        <a href="#choose">④ 如何選擇</a>
+      </nav>
+    </section>
+
+    <section class="sec" id="calc">
+      <h2>① 每 100 萬，<span class="hl">每月可收多少</span>？</h2>
+      <p class="hint">請選擇投保時的年齡及性別。</p>
+      <div class="chips c2" data-for="sex">
+        <button type="button" data-v="m" class="sel">先生</button>
+        <button type="button" data-v="f">女士</button>
+      </div>
+      <div class="field"><input id="age" inputmode="numeric" value="65" aria-label="年齡" /><span class="unit">歲</span></div>
+      <div class="chips c3" data-for="age">
+        <button type="button" data-v="60">60 歲</button><button type="button" data-v="65" class="sel">65 歲</button><button type="button" data-v="70">70 歲</button>
+        <button type="button" data-v="75">75 歲</button><button type="button" data-v="80">80 歲</button><button type="button" data-v="85">85 歲</button>
+      </div>
+      <div class="field"><span class="unit pre">投入</span><input id="amt" inputmode="decimal" value="100" aria-label="投入金額" /><span class="unit">萬</span></div>
+
+      <div class="duo">
+        <div class="res gov">
+          <div class="res-t">香港年金計劃</div>
+          <div class="res-v" id="r-gov">—</div>
+          <div class="res-s" id="r-gov-s"></div>
+        </div>
+        <div class="res prv" id="prv-box">
+          <div class="res-t">私營即期年金（市場例子）</div>
+          <div class="res-v" id="r-prv">—</div>
+          <div class="res-s" id="r-prv-s"></div>
+        </div>
+      </div>
+      <p class="warn-s" id="r-warn" hidden></p>
+      <p class="note">香港年金計劃數字來自香港年金公司《保證每月年金金額示例表》。私營例子以市場上一款美元整付即期年金於 2026 年 11 月推廣期的年金率估算（匯率 7.8），不同公司、不同時間的數字會有差異，實際以建議書為準。</p>
+
+      <details class="facts">
+        <summary>香港年金計劃完整表（每 100 萬）</summary>
+        <div class="tbl-wrap"><table id="full"></table></div>
+      </details>
+    </section>
+
+    <section class="sec" id="why">
+      <h2>② 為何年金可以<span class="hl">保護老本</span>？</h2>
+      <p class="hint">長者退休或喪偶後生活圈子收窄，容易感到寂寞。若有人每日噓寒問暖，不少長者會在數月內作出大額轉帳。子女越是反對，長者越可能為了證明「自己仍可作主」而加快決定，心理學稱為「心理抗拒效應」。</p>
+      <div class="card2">
+        <div class="pt"><span class="n">A</span><div><b>戶口內的一大筆現金</b><p>容易被視為「閒錢」，情緒上頭時可以一次過轉走。</p></div></div>
+        <div class="pt"><span class="n">B</span><div><b>每月定時入帳的「月糧」</b><p>大腦會把它當作生活費，一般較少胡亂動用。心理學稱為「心理帳戶」。</p></div></div>
+      </div>
+      <h3>把部分積蓄轉為年金的三個好處</h3>
+      <ol class="three">
+        <li><b>長輩保持財政獨立</b>子女毋須強行管理父母的錢，減少猜疑。</li>
+        <li><b>本金轉為終身派發</b>即使一時心軟，他人亦難以一次過取走全部身家。</li>
+        <li><b>每月準時有收入</b>退休後仍似有「人工」，較不易因擔心晚年無依而輕信高回報承諾。</li>
+      </ol>
+      <p class="note">年金只宜用部分積蓄。應急資金及醫療自付費用應另行預留。</p>
+    </section>
+
+    <section class="sec" id="compare">
+      <h2>③ 政府與私營<span class="hl">一覽對比</span></h2>
+      <div class="tbl-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>香港年金計劃</th><th>私營即期年金</th></tr></thead>
+          <tbody>
+            <tr><td>投保年齡</td><td>60 歲或以上</td><td>視乎產品，部分 40 歲起</td></tr>
+            <tr><td>保費</td><td>港元整付，5 萬至 500 萬</td><td>視乎產品，上限一般較寬</td></tr>
+            <tr><td>貨幣</td><td>港元</td><td>港元或美元，視乎產品</td></tr>
+            <tr><td>每月派發</td><td>終身保證，同齡一般較高</td><td>終身保證，一般較低</td></tr>
+            <tr><td>身故安排</td><td>保證期內可繼續收取或一筆過領取</td><td>視乎產品，部分有較高身故保障</td></tr>
+            <tr><td>醫療提取</td><td>可為醫療開支特別提取，終身上限 100 萬</td><td>視乎產品</td></tr>
+            <tr><td>長生津審查</td><td>已繳保費一般不計入資產，每月年金計入入息</td><td>須逐份向社會福利署確認</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="choose">
+      <h2>④ <span class="hl">如何選擇</span>？</h2>
+      <div class="card2">
+        <div class="pt"><span class="n">1</span><div><b>已年滿 60 歲，保費 500 萬以內</b><p>一般可先考慮香港年金計劃，同齡的保證月派較高。</p></div></div>
+        <div class="pt"><span class="n">2</span><div><b>未滿 60 歲，或保費超過 500 萬</b><p>香港年金計劃未能完全配合，可查詢保險公司的即期年金或組合安排。</p></div></div>
+        <div class="pt"><span class="n">3</span><div><b>重視身故保障、疾病加派或美元資產</b><p>須逐份比較建議書條款，不宜只看每月派發金額。</p></div></div>
+      </div>
+    </section>
+
+    <section class="sec cta-sec">
+      <h2>需要專人協助？</h2>
+      <p class="hint">如欲查詢保險公司年金安排，或需要專人協助為父母計算，請按以下按鈕私訊我。</p>
+      <div class="cta">
+        <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">IG 私訊我</a>
+        <a class="btn fb" href="https://m.me/silverbook.hk" target="_blank" rel="noopener">Facebook 私訊我</a>
+        <a class="btn main" href="../">用退休資產分配表計算</a>
+        <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp 轉發給家人</a>
+      </div>
+      <p class="note">以上內容僅供參考，並不構成任何投保建議。年金派發、津貼資格及產品條款，以官方及保險公司最新文件為準。</p>
+    </section>
+  </main>
+
+  <footer class="foot">© 銀髮安心簿 · <a href="https://www.instagram.com/silverbook.hk/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/silverbook.hk/" target="_blank" rel="noopener">Facebook</a></footer>
+  <script src="../data/hkmc-annuity.js"></script>
+  <script src="annuity.js"></script>
+</body>
+</html>
