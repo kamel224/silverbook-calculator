@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>年金對比懶人包｜銀髮安心簿</title>
-  <meta name="description" content="政府香港年金計劃與私營即期年金點樣揀？每 100 萬每月派發多少？為父母把部分積蓄轉成每月收入的懶人包。" />
-  <meta property="og:title" content="年金對比懶人包｜每 100 萬每月派發多少？" />
-  <meta property="og:description" content="香港年金計劃與私營即期年金一頁看清：派發金額、投保條件、適合人士。" />
+  <title>香港年金對比懶人包｜銀髮安心簿</title>
+  <meta name="description" content="把父母積蓄轉化為終身月薪，兼顧防騙鎖本與退休保障：政府香港年金計劃與私營即期年金每月派發試算、退保價值、65 歲案例及 4 項關鍵差異。" />
+  <meta property="og:title" content="香港年金對比懶人包｜把父母積蓄轉化為「終身月薪」" />
+  <meta property="og:description" content="每 100 萬每月保證派發多少？退保價值走勢、65 歲真實案例、防騙鎖本 4 大差異與實用配置建議。" />
   <meta property="og:image" content="https://kamel224.github.io/silverbook-calculator/og-annuity.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FAF6EF" />
@@ -21,107 +21,258 @@
   </header>
 
   <main class="pack">
+    <!-- 精簡 Hero -->
     <section class="hero">
-      <img class="me" src="../assets/avatar.png" alt="" />
-      <div class="q-no">年金對比懶人包</div>
-      <h1>把老本<br>變成<span class="hl">月糧</span></h1>
-      <p class="lead">香港年金計劃與私營即期年金，每 100 萬每月派發多少？應如何選擇？</p>
-      <nav class="toc">
-        <a href="#calc">① 每月可收多少</a>
-        <a href="#why">② 為何年金可保護老本</a>
-        <a href="#compare">③ 政府與私營對比</a>
-        <a href="#choose">④ 如何選擇</a>
+      <img class="me" src="../assets/avatar.png" alt="銀髮安心簿" />
+      <div class="q-no">香港年金對比懶人包</div>
+      <h1>把父母積蓄<br>變成<span class="hl">終身月薪</span></h1>
+      <p class="lead">兼顧防騙鎖本與退休保障——3 分鐘看清政府「香港年金計劃」與「私營即期年金」的核心分別。</p>
+      <nav class="pill-nav" aria-label="快速跳轉">
+        <a href="#sec-1">① 每月派發試算</a>
+        <a href="#sec-2">② 退保與案例</a>
+        <a href="#sec-3">③ 防騙 4 大差異</a>
+        <a href="#sec-4">④ 配置建議</a>
       </nav>
     </section>
 
-    <section class="sec" id="calc">
-      <h2>① 每 100 萬，<span class="hl">每月可收多少</span>？</h2>
-      <p class="hint">請選擇投保時的年齡及性別。</p>
-      <div class="chips c2" data-for="sex">
-        <button type="button" data-v="m" class="sel">先生</button>
-        <button type="button" data-v="f">女士</button>
-      </div>
-      <div class="field"><input id="age" inputmode="numeric" value="65" aria-label="年齡" /><span class="unit">歲</span></div>
-      <div class="chips c3" data-for="age">
-        <button type="button" data-v="60">60 歲</button><button type="button" data-v="65" class="sel">65 歲</button><button type="button" data-v="70">70 歲</button>
-        <button type="button" data-v="75">75 歲</button><button type="button" data-v="80">80 歲</button><button type="button" data-v="85">85 歲</button>
-      </div>
-      <div class="field"><span class="unit pre">投入</span><input id="amt" inputmode="decimal" value="100" aria-label="投入金額" /><span class="unit">萬</span></div>
+    <!-- 一、互動試算 + 摺疊完整表 -->
+    <section class="sec" id="sec-1">
+      <div class="sec-tag">一・每月保證派發</div>
+      <h2>父母每月<span class="hl">保證收多少</span>？</h2>
+      <p class="hint">一筆過投入並即時開始派發（已按父母現時實際歲數對齊政府「已屆年齡」與私營「下次生日年齡」）：</p>
 
-      <div class="duo">
-        <div class="res gov">
-          <div class="res-t">香港年金計劃</div>
-          <div class="res-v" id="r-gov">—</div>
-          <div class="res-s" id="r-gov-s"></div>
+      <div class="calc-box">
+        <div class="calc-row-lbl">父母性別</div>
+        <div class="chips c2" data-for="sex">
+          <button type="button" data-v="m" class="sel">先生（父親）</button>
+          <button type="button" data-v="f">女士（母親）</button>
         </div>
-        <div class="res prv" id="prv-box">
-          <div class="res-t">私營即期年金（市場例子）</div>
-          <div class="res-v" id="r-prv">—</div>
-          <div class="res-s" id="r-prv-s"></div>
+
+        <div class="calc-row-lbl">父母現時年齡</div>
+        <div class="chips c5" data-for="age">
+          <button type="button" data-v="60">60歲</button>
+          <button type="button" data-v="65" class="sel">65歲</button>
+          <button type="button" data-v="70">70歲</button>
+          <button type="button" data-v="75">75歲</button>
+          <button type="button" data-v="80">80歲</button>
+        </div>
+        <div class="field sm">
+          <span class="unit">自訂年齡</span>
+          <input id="age" inputmode="numeric" value="65" aria-label="父母現時年齡" />
+          <span class="unit">歲</span>
+        </div>
+
+        <div class="calc-row-lbl">預算投入本金</div>
+        <div class="chips c3" data-for="amt">
+          <button type="button" data-v="50">50 萬</button>
+          <button type="button" data-v="100" class="sel">100 萬</button>
+          <button type="button" data-v="200">200 萬</button>
+        </div>
+        <div class="field sm">
+          <span class="unit">自訂本金</span>
+          <input id="amt" inputmode="decimal" value="100" aria-label="預算投入本金" />
+          <span class="unit">萬港元</span>
+        </div>
+
+        <div class="res-list">
+          <div class="res-row gov">
+            <div class="rr-l">
+              <span class="rr-t">政府「香港年金」</span>
+              <span class="rr-s" id="r-gov-s">全保證</span>
+            </div>
+            <div class="rr-v" id="r-gov">—</div>
+          </div>
+          <div class="res-row prv-std">
+            <div class="rr-l">
+              <span class="rr-t">私營即期（標準）</span>
+              <span class="rr-s" id="r-prv-std-s">未計折扣</span>
+            </div>
+            <div class="rr-v" id="r-prv-std">—</div>
+          </div>
+          <div class="res-row prv">
+            <div class="rr-l">
+              <span class="rr-t">私營即期（8% 折扣參考*）</span>
+              <span class="rr-s" id="r-prv-disc-s">本金愈高通常愈優惠</span>
+            </div>
+            <div class="rr-v" id="r-prv-disc">—</div>
+          </div>
+        </div>
+        <p class="warn-s" id="r-warn" hidden></p>
+
+        <!-- 輕量中段私訊入口 -->
+        <div class="mid-cta">
+          <span>實際折扣隨本金及推廣期浮動，想知道父母預算的真實月入？</span>
+          <a href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">IG 私訊查詢最新折扣 →</a>
         </div>
       </div>
-      <p class="warn-s" id="r-warn" hidden></p>
-      <p class="note">香港年金計劃數字來自香港年金公司《保證每月年金金額示例表》。私營例子以市場上一款美元整付即期年金於 2026 年 11 月推廣期的年金率估算（匯率 7.8），不同公司、不同時間的數字會有差異，實際以建議書為準。</p>
 
-      <details class="facts">
-        <summary>香港年金計劃完整表（每 100 萬）</summary>
-        <div class="tbl-wrap"><table id="full"></table></div>
+      <!-- 摺疊：完整 60–80 歲對比表 -->
+      <details class="acc">
+        <summary>展開查看：60–80 歲每 100 萬完整對比表及折扣提示</summary>
+        <div class="acc-body">
+          <div class="tabs" role="tablist" aria-label="選擇表格性別檢視">
+            <button type="button" class="tab on" data-tsex="m" role="tab" aria-selected="true">先生（男）</button>
+            <button type="button" class="tab" data-tsex="f" role="tab" aria-selected="false">女士（女）</button>
+            <button type="button" class="tab" data-tsex="both" role="tab" aria-selected="false">男女並排</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="rate-tbl" id="rate-tbl"></table>
+          </div>
+          <div class="tip-box">
+            <b>*保費折扣重要提示</b>
+            <p>上表私營即期年金之折扣後數字僅作參考，實際保費折扣優惠會隨投保本金數額的多寡及推廣期而有所影響；本金愈高，通常可享愈具優勢的折扣率。如欲了解按您父母預算本金計算的最新折扣及實際每月入息，詳情歡迎隨時向我查詢。</p>
+          </div>
+        </div>
       </details>
     </section>
 
-    <section class="sec" id="why">
-      <h2>② 為何年金可以<span class="hl">保護老本</span>？</h2>
-      <p class="hint">長者退休或喪偶後生活圈子收窄，容易感到寂寞。若有人每日噓寒問暖，不少長者會在數月內作出大額轉帳。子女越是反對，長者越可能為了證明「自己仍可作主」而加快決定，心理學稱為「心理抗拒效應」。</p>
-      <div class="card2">
-        <div class="pt"><span class="n">A</span><div><b>戶口內的一大筆現金</b><p>容易被視為「閒錢」，情緒上頭時可以一次過轉走。</p></div></div>
-        <div class="pt"><span class="n">B</span><div><b>每月定時入帳的「月糧」</b><p>大腦會把它當作生活費，一般較少胡亂動用。心理學稱為「心理帳戶」。</p></div></div>
+    <!-- 二、退保價值走勢 + 65 歲真實案例 -->
+    <section class="sec" id="sec-2">
+      <div class="sec-tag">二・退保價值與真實案例</div>
+      <h2>除了月派，更要看<span class="hl">退保價值</span></h2>
+      <p class="hint">以現年 65 歲男士一筆過投保 100 萬港元為例：</p>
+
+      <div class="surr-compact">
+        <div class="sc-box gov-c">
+          <div class="sc-top"><span class="pill-tag blue">政府「香港年金」</span><b>不設紅利・105% 後歸零</b></div>
+          <div class="stat-2">
+            <div class="st"><small>第 3 年退保</small><strong>約 63.3 萬</strong><span>折現取回</span></div>
+            <div class="st"><small>約第 15–19 年後</small><strong>永久 $0</strong><span>領滿 105% 後僅續派月金</span></div>
+          </div>
+        </div>
+
+        <div class="sc-box prv-c">
+          <div class="sc-top"><span class="pill-tag orange">私營即期年金</span><b>特別紅利滾存・退保不歸零</b></div>
+          <div class="stat-3">
+            <div class="st"><small>第 1 年</small><strong>約18.4萬</strong><span>鎖本防騙</span></div>
+            <div class="st"><small>第 8 年</small><strong>約47.9萬</strong><span>預期連本帶利回本</span></div>
+            <div class="st hi"><small>第 20 年＋</small><strong>133萬＋</strong><span>領逾110萬＋滾存23萬</span></div>
+          </div>
+        </div>
       </div>
-      <h3>把部分積蓄轉為年金的三個好處</h3>
-      <ol class="three">
-        <li><b>長輩保持財政獨立</b>子女毋須強行管理父母的錢，減少猜疑。</li>
-        <li><b>本金轉為終身派發</b>即使一時心軟，他人亦難以一次過取走全部身家。</li>
-        <li><b>每月準時有收入</b>退休後仍似有「人工」，較不易因擔心晚年無依而輕信高回報承諾。</li>
+
+      <!-- 65 歲父親真實案例精要卡 -->
+      <div class="case-strip">
+        <div class="cs-head">真實建議書案例｜現年 65 歲非吸煙父親・投入 100 萬（未計折扣前）</div>
+        <div class="cs-grid">
+          <div class="cs-item">
+            <small>即時每月保證</small>
+            <strong>$4,600</strong>
+            <span>年派 $55,200 至終身</span>
+          </div>
+          <div class="cs-item">
+            <small>第 19 年累積</small>
+            <strong>104.9萬</strong>
+            <span>單計保證回本＋21.1萬紅利</span>
+          </div>
+          <div class="cs-item">
+            <small>入息延續選項</small>
+            <strong>115%</strong>
+            <span>第2年後身故保證・家人續領</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="acc">
+        <summary>展開查看：65 歲父親案例及退保走勢完整說明</summary>
+        <div class="acc-body prose">
+          <p><b>政府年金退保機制：</b>不設任何紅利分紅，退保價值相等於「105% 保證期內尚未派發年金的折現值」。首數年退保有折讓（如 65 歲男士第 3 年約 63.3 萬港元）；累積領取達 105% 後（約第 15 至 19 年），退保價值永久跌至 $0，其後僅繼續按月派發至終身。</p>
+          <p><b>私營即期年金案例明細（現年 65 歲／下次生日年齡 66 歲，非吸煙男士，100 萬港元，未計保費折扣前）：</b></p>
+          <ul>
+            <li><b>即時按月派發：</b>第 1 個保單月結日起，每月保證派發 4,600 港元（每年 55,200 港元）直至終身；若計及首年保費折扣優惠，實際每月入息將更可觀。</li>
+            <li><b>本金回本兼享紅利滾存：</b>早期保證退保價值為 $0，主要靠「非保證特別紅利」累積（第 1 年約 18.4 萬，第 8 年預計增至約 47.9 萬，連同已領保證年金及首年折扣預期約第 8 年回本）。至第 19 個保單年度（現年 84 歲／ANB 85），單計累積保證年金已達 104.9 萬港元，並預計仍保留約 21.1 萬港元特別紅利；第 20 年（現年 85 歲／ANB 86）及以後，已領逾 110 萬保證年金後預計仍滾存約 23 萬港元（總價值逾 133 萬港元）且不會歸零。</li>
+            <li><b>身故保障及家人延續：</b>若第 1 年不幸身故，已派保證年金（55,200 港元）連同保證身故賠償（944,800 港元）合共 100 萬港元全數歸還家人。選擇「入息延續選項」後，第 2 個保單週年日後身故保證總額提升至 115%（115 萬港元扣減已派保證年金，另加特別紅利），可指定配偶或子女繼續按月領取入息。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 三、4 項關鍵差異 -->
+    <section class="sec" id="sec-3">
+      <div class="sec-tag">三・防騙與家庭保障</div>
+      <h2>為何不只看月派？<span class="hl">4 項關鍵差異</span></h2>
+      <p class="hint">若目標是防範騙徒誘使長輩轉走積蓄，同時照顧晚年健康與家人：</p>
+
+      <div class="diff-compact">
+        <div class="dc">
+          <div class="dc-h"><span class="dn">1</span>防騙鎖定本金能力</div>
+          <div class="dc-rows">
+            <div class="dr g"><b>政府</b><span>首數年退保仍可取回約 53%–63% 現金，仍有遭誘退保風險</span></div>
+            <div class="dr p"><b>私營</b><span>首年保證退保價值 <b>$0</b>（僅約 18.4% 特別紅利），有效鎖本防轉走</span></div>
+          </div>
+        </div>
+
+        <div class="dc">
+          <div class="dc-h"><span class="dn">2</span>失去行為能力防護機制</div>
+          <div class="dc-rows">
+            <div class="dr g"><b>政府</b><span>不設指定家人代為管理或暫停派發機制</span></div>
+            <div class="dr p"><b>私營</b><span>可預先委任 <b>1 名家人為「指定人士」</b>，失能時改為保單積存生息或應急提取</span></div>
+          </div>
+        </div>
+
+        <div class="dc">
+          <div class="dc-h"><span class="dn">3</span>認知障礙／柏金遜症額外保障</div>
+          <div class="dc-rows">
+            <div class="dr g"><b>政府</b><span>不設額外入息保障</span></div>
+            <div class="dr p"><b>私營</b><span>確診亞爾茲默氏病或柏金遜症，終身每月自動<b>額外 +10% 保證年金</b></span></div>
+          </div>
+        </div>
+
+        <div class="dc">
+          <div class="dc-h"><span class="dn">4</span>百年歸老後照顧家人</div>
+          <div class="dc-rows">
+            <div class="dr g"><b>政府</b><span>僅保單一受保人；領滿 105% 後身故賠償為 <b>$0</b></span></div>
+            <div class="dr p"><b>私營</b><span>第 2 年後身故保證達 <b>115%</b>，配偶或子女可續領；無 60 歲及 500 萬上限</span></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="acc">
+        <summary>展開查看：4 項保障詳細條款與運作方式</summary>
+        <div class="acc-body prose">
+          <ul>
+            <li><b>防騙鎖定本金：</b>萬一長輩一時心軟欲退保套現，政府年金首數年仍可取回約 53%–63% 折現現金；私營即期年金（以市場旗艦計劃為例）首年保證退保價值為 $0（僅約 18.4% 非保證特別紅利），能有效防止大額積蓄被一次性轉走。</li>
+            <li><b>失去行為能力防護：</b>可預先委任 1 名家人為「指定人士」；一旦保單權益人確診精神上無行為能力、中風或昏迷，家人可即時將每月現金派發更改為保單內積存生息（避免款項存入個人銀行戶口後遭他人操控提走），或按指定比例提取應急醫療資金。</li>
+            <li><b>認知障礙／柏金遜症保障：</b>1 年等候期後，若於下次生日年齡 86 歲前確診亞爾茲默氏病或柏金遜症，終身每月自動額外多派 +10% 保證年金，支援長期護理開支。</li>
+            <li><b>照顧家人與投保彈性：</b>政府年金僅保障單一受保人且累積派發達 105% 後身故賠償為 $0；私營即期年金第 2 個保單年度後身故保證高達 115%，可透過「入息延續選項」讓配偶或子女繼續每月領取入息，且不設 60 歲及 500 萬港元投保上限。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 四、3 個實用配置建議 -->
+    <section class="sec" id="sec-4">
+      <div class="sec-tag">四・實用配置建議</div>
+      <h2>如何為父母安排<span class="hl">最穩妥</span>？</h2>
+
+      <ol class="advice-list">
+        <li>
+          <b>「自願醫保＋私營即期年金」黃金組合</b>
+          <p>先以<b>自願醫保（VHIS）</b>轉嫁住院及手術風險，避免被迫退保；再以私營即期年金鎖本防騙，兼享 <b>115% 入息延續</b>及<b>認知障礙／柏金遜症 +10%</b> 雙重安全網。</p>
+        </li>
+        <li>
+          <b>純私營靈活配置方案</b>
+          <p>適合 <b>40–59 歲</b>提早退休人士、非香港永久性居民，或預算配置超過 <b>500 萬港元</b>的家庭。</p>
+        </li>
+        <li class="oala-li">
+          <b>長者生活津貼（長生津）申報提醒</b>
+          <p>兩者<b>已繳保費均不計入資產審查</b>，但<b>每月年金全數計入「每月總入息」</b>（單身上限 <b>$10,900</b>／夫婦 <b>$16,680</b>）。</p>
+          <a class="inline-link" href="../">→ 前往《退休資產與長生津計算機》核算</a>
+        </li>
       </ol>
-      <p class="note">年金只宜用部分積蓄。應急資金及醫療自付費用應另行預留。</p>
     </section>
 
-    <section class="sec" id="compare">
-      <h2>③ 政府與私營<span class="hl">一覽對比</span></h2>
-      <div class="tbl-wrap">
-        <table class="cmp">
-          <thead><tr><th></th><th>香港年金計劃</th><th>私營即期年金</th></tr></thead>
-          <tbody>
-            <tr><td>投保年齡</td><td>60 歲或以上</td><td>視乎產品，部分 40 歲起</td></tr>
-            <tr><td>保費</td><td>港元整付，5 萬至 500 萬</td><td>視乎產品，上限一般較寬</td></tr>
-            <tr><td>貨幣</td><td>港元</td><td>港元或美元，視乎產品</td></tr>
-            <tr><td>每月派發</td><td>終身保證，同齡一般較高</td><td>終身保證，一般較低</td></tr>
-            <tr><td>身故安排</td><td>保證期內可繼續收取或一筆過領取</td><td>視乎產品，部分有較高身故保障</td></tr>
-            <tr><td>醫療提取</td><td>可為醫療開支特別提取，終身上限 100 萬</td><td>視乎產品</td></tr>
-            <tr><td>長生津審查</td><td>已繳保費一般不計入資產，每月年金計入入息</td><td>須逐份向社會福利署確認</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="sec" id="choose">
-      <h2>④ <span class="hl">如何選擇</span>？</h2>
-      <div class="card2">
-        <div class="pt"><span class="n">1</span><div><b>已年滿 60 歲，保費 500 萬以內</b><p>一般可先考慮香港年金計劃，同齡的保證月派較高。</p></div></div>
-        <div class="pt"><span class="n">2</span><div><b>未滿 60 歲，或保費超過 500 萬</b><p>香港年金計劃未能完全配合，可查詢保險公司的即期年金或組合安排。</p></div></div>
-        <div class="pt"><span class="n">3</span><div><b>重視身故保障、疾病加派或美元資產</b><p>須逐份比較建議書條款，不宜只看每月派發金額。</p></div></div>
-      </div>
-    </section>
-
+    <!-- 行動呼籲 -->
     <section class="sec cta-sec">
-      <h2>需要專人協助？</h2>
-      <p class="hint">如欲查詢保險公司年金安排，或需要專人協助為父母計算，請按以下按鈕私訊我。</p>
+      <h2>想按父母年齡與本金<span class="hl">度身試算</span>？</h2>
+      <p class="hint">歡迎私訊告知父母年齡及預算本金（如 50 萬、100 萬或 200 萬），為您查詢最新保費折扣、每月實際派發金額及長生津入息配合方案。</p>
       <div class="cta">
-        <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">IG 私訊我</a>
-        <a class="btn fb" href="https://m.me/silverbook.hk" target="_blank" rel="noopener">Facebook 私訊我</a>
-        <a class="btn main" href="../">用退休資產分配表計算</a>
-        <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp 轉發給家人</a>
+        <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">IG 私訊查詢最新折扣</a>
+        <a class="btn fb" href="https://m.me/silverbook.hk" target="_blank" rel="noopener">Facebook 私訊查詢</a>
+        <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp 轉發給家人參考</a>
+        <a class="btn" href="../">返回退休資產分配計算機</a>
       </div>
-      <p class="note">以上內容僅供參考，並不構成任何投保建議。年金派發、津貼資格及產品條款，以官方及保險公司最新文件為準。</p>
+      <p class="note">免責聲明：以上資料、案例及數字僅供參考，並不構成任何投保建議。保單詳情、非保證特別紅利、實際保費折扣優惠及長者生活津貼審查資格，均以相關官方機構及保險公司最新文件及正式建議書為準。</p>
     </section>
   </main>
 
