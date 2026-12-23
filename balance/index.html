@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>保單平衡測試｜銀髮安心簿</title>
+  <meta name="description" content="回答 7 條問題，計算每月保費上限，並測試家庭現金能否承受一次大病。" />
+  <meta property="og:title" content="保單平衡測試｜您的保單有沒有超重？" />
+  <meta property="og:description" content="回答 7 條問題，計算每月保費上限，並測試家庭現金能否承受一次大病。" />
+  <meta property="og:image" content="https://kamel224.github.io/silverbook-calculator/og-balance.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FAF6EF" />
+  <link rel="icon" href="../assets/icon.png" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="balance.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="bk"></span>銀髮安心簿</div>
+    <button class="fontbtn" id="fontbtn" type="button" aria-label="放大字體">字<b>大</b></button>
+  </header>
+
+  <main id="app">
+    <!-- 0 開始 -->
+    <section class="step on" data-step="0">
+      <img class="me" src="../assets/avatar.png" alt="" />
+      <h1>保單<br><span class="hl">平衡測試</span></h1>
+      <p class="lead">回答 <b>7 條</b>簡單問題，<br>即時查看結果：</p>
+      <ul class="ticks">
+        <li>每月保費有沒有<b>超重</b></li>
+        <li>萬一患上大病，現金能否<b>承受</b></li>
+        <li>尚欠多少，需要多久才能<b>儲備</b></li>
+      </ul>
+      <button class="btn main" data-go="1" type="button">開始測試 →</button>
+      <p class="note">無須登記。所有數字只在您的手機上計算，不會上傳。</p>
+    </section>
+
+    <!-- 1 身份 -->
+    <section class="step" data-step="1">
+      <div class="q-no">第 1 題 / 共 7 題</div>
+      <h2>您現在<span class="hl">在職</span>還是<span class="hl">退休</span>？</h2>
+      <p class="hint">在職人士患病停工，收入可能中斷。退休人士的長俸、年金等收入則會維持。</p>
+      <div class="choices" data-for="status">
+        <button type="button" data-v="work"><b>在職</b><span>依靠工作收入</span></button>
+        <button type="button" data-v="retired"><b>退休</b><span>依靠長俸或積蓄</span></button>
+      </div>
+      <nav class="nav"><button class="btn ghost" data-go="0" type="button">← 返回</button><button class="btn main" data-next="1" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 2 收入 -->
+    <section class="step" data-step="2">
+      <div class="q-no">第 2 題 / 共 7 題</div>
+      <h2>每月<span class="hl">實際收入</span>是多少？</h2>
+      <p class="hint" id="income-hint"></p>
+      <div class="field"><span class="unit pre">$</span><input id="income" inputmode="numeric" placeholder="例如 30000" aria-label="每月實際收入" /><span class="unit">每月</span></div>
+      <div class="chips" data-for="income" data-status="work">
+        <button type="button" data-v="15000">$15,000</button><button type="button" data-v="20000">$20,000</button>
+        <button type="button" data-v="30000">$30,000</button><button type="button" data-v="40000">$40,000</button>
+        <button type="button" data-v="60000">$60,000</button><button type="button" data-v="80000">$80,000</button>
+      </div>
+      <div class="chips" data-for="income" data-status="retired" hidden>
+        <button type="button" data-v="0">沒有</button><button type="button" data-v="4345">長生津 $4,345</button>
+        <button type="button" data-v="10000">$10,000</button><button type="button" data-v="15000">$15,000</button>
+        <button type="button" data-v="20000">$20,000</button><button type="button" data-v="30000">$30,000</button>
+      </div>
+      <nav class="nav"><button class="btn ghost" data-go="1" type="button">← 上一題</button><button class="btn main" data-next="2" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 3 必要開支 -->
+    <section class="step" data-step="3">
+      <div class="q-no">第 3 題 / 共 7 題</div>
+      <h2>每月<span class="hl">必要開支</span>是多少？</h2>
+      <p class="hint">即使收入中斷，仍然需要支付的費用。<br>旅行、娛樂等可以減省的開支無須計算。保費會在下一題填寫。</p>
+      <div class="tabs" id="spend-mode">
+        <button type="button" data-v="total" class="sel">填寫總額</button><button type="button" data-v="items">逐項填寫</button>
+      </div>
+      <div data-mode="total">
+        <div class="field"><span class="unit pre">$</span><input id="spend" inputmode="numeric" placeholder="例如 20000" aria-label="每月必要開支總額" /><span class="unit">每月</span></div>
+        <div class="chips" data-for="spend">
+          <button type="button" data-v="8000">$8,000</button><button type="button" data-v="12000">$12,000</button>
+          <button type="button" data-v="15000">$15,000</button><button type="button" data-v="20000">$20,000</button>
+          <button type="button" data-v="30000">$30,000</button><button type="button" data-v="40000">$40,000</button>
+        </div>
+      </div>
+      <div class="items" data-mode="items" hidden>
+        <label>供樓或租金<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-home" inputmode="numeric" placeholder="0" /></span></label>
+        <label>管理費、差餉、水電煤<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-bills" inputmode="numeric" placeholder="0" /></span></label>
+        <label>膳食及日用品<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-food" inputmode="numeric" placeholder="0" /></span></label>
+        <label>交通、電話及上網<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-move" inputmode="numeric" placeholder="0" /></span></label>
+        <label>父母家用<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-parents" inputmode="numeric" placeholder="0" /></span></label>
+        <label>子女教育及照顧<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-kids" inputmode="numeric" placeholder="0" /></span></label>
+        <label>覆診及藥物<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-medical" inputmode="numeric" placeholder="0" /></span></label>
+        <label>其他必要還款<span class="field sm"><span class="unit pre">$</span><input class="part" id="part-debt" inputmode="numeric" placeholder="0" /></span></label>
+        <p class="items-sum">每月合共<b id="spend-sum">$0</b></p>
+      </div>
+      <nav class="nav"><button class="btn ghost" data-go="2" type="button">← 上一題</button><button class="btn main" data-next="3" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 4 保費 -->
+    <section class="step" data-step="4">
+      <div class="q-no">第 4 題 / 共 7 題</div>
+      <h2>每月<span class="hl">支付</span>多少保費？</h2>
+      <p class="hint">請把所有保單加總。如每年支付一次，請把全年保費除以 12。</p>
+      <div class="field"><span class="unit pre">$</span><input id="premium" inputmode="numeric" placeholder="例如 3000" aria-label="每月保費" /><span class="unit">每月</span></div>
+      <div class="chips" data-for="premium">
+        <button type="button" data-v="0">沒有保單</button><button type="button" data-v="1000">$1,000</button>
+        <button type="button" data-v="2000">$2,000</button><button type="button" data-v="3000">$3,000</button>
+        <button type="button" data-v="5000">$5,000</button><button type="button" data-v="8000">$8,000</button>
+        <button class="wide dunno" type="button" data-v="unknown">不知道</button>
+      </div>
+      <p class="echo" id="premium-echo"></p>
+      <nav class="nav"><button class="btn ghost" data-go="3" type="button">← 上一題</button><button class="btn main" data-next="4" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 5 現金 -->
+    <section class="step" data-step="5">
+      <div class="q-no">第 5 題 / 共 7 題</div>
+      <h2><span class="hl">即時可用</span>現金有多少？</h2>
+      <p class="hint">活期存款及短期定期存款。<br>股票、基金及強積金無須計算。</p>
+      <div class="field"><span class="unit pre">$</span><input id="cash" inputmode="numeric" placeholder="例如 200000" aria-label="即時可用現金" /><span class="unit">港元</span></div>
+      <div class="chips" data-for="cash">
+        <button type="button" data-v="50000">5 萬</button><button type="button" data-v="100000">10 萬</button>
+        <button type="button" data-v="200000">20 萬</button><button type="button" data-v="300000">30 萬</button>
+        <button type="button" data-v="500000">50 萬</button><button type="button" data-v="1000000">100 萬</button>
+      </div>
+      <p class="echo" id="cash-echo"></p>
+      <nav class="nav"><button class="btn ghost" data-go="4" type="button">← 上一題</button><button class="btn main" data-next="5" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 6 醫保 -->
+    <section class="step" data-step="6">
+      <div class="q-no">第 6 題 / 共 7 題</div>
+      <h2>您的<span class="hl">醫保</span>如何賠償？</h2>
+      <p class="hint">如忘記保單內容，請選擇「不知道」。</p>
+
+      <h3 class="q-sub">自付費用是多少？</h3>
+      <p class="hint tight">每次住院，需要自己先支付的金額。公司醫保可以承擔的部分，請先扣除。</p>
+      <div class="chips c3" data-for="deductible">
+        <button type="button" data-v="0">$0</button><button type="button" data-v="16000">$16,000</button>
+        <button type="button" data-v="25000">$25,000</button><button type="button" data-v="50000">5 萬</button>
+        <button type="button" data-v="100000">10 萬</button><button type="button" data-v="none">沒有醫保</button>
+        <button class="full dunno" type="button" data-v="unknown">不知道</button>
+      </div>
+      <div class="field sm"><span class="unit pre">自行輸入 $</span><input id="deductible" inputmode="numeric" placeholder="0" aria-label="醫保自付費用" /></div>
+
+      <div id="limit-box">
+        <h3 class="q-sub">總賠償上限是多少？</h3>
+        <p class="hint tight">請填寫每年賠償上限。如保單只列明每宗疾病的上限，請填寫該金額。自願醫保標準計劃為每年 42 萬。</p>
+        <div class="chips c3" data-for="limit">
+          <button type="button" data-v="420000">42 萬</button><button type="button" data-v="1000000">100 萬</button>
+          <button type="button" data-v="3000000">300 萬</button><button type="button" data-v="5000000">500 萬</button>
+          <button type="button" data-v="8000000">800 萬</button><button type="button" data-v="10000000">1,000 萬</button>
+          <button class="full dunno" type="button" data-v="unknown">不知道</button>
+        </div>
+        <div class="field sm"><span class="unit pre">自行輸入 $</span><input id="limit" inputmode="numeric" placeholder="0" aria-label="醫保總賠償上限" /></div>
+      </div>
+      <nav class="nav"><button class="btn ghost" data-go="5" type="button">← 上一題</button><button class="btn main" data-next="6" type="button">下一題 →</button></nav>
+    </section>
+
+    <!-- 7 危疾 -->
+    <section class="step" data-step="7">
+      <div class="q-no">第 7 題 / 共 7 題</div>
+      <h2><span class="hl">危疾</span>保單賠償多少？</h2>
+      <p class="hint">確診指定疾病後，一筆過支付的金額。如有多份保單，請加總計算。</p>
+      <div class="field"><span class="unit pre">$</span><input id="ci" inputmode="numeric" placeholder="例如 500000" aria-label="危疾賠償額" /><span class="unit">港元</span></div>
+      <div class="chips" data-for="ci">
+        <button type="button" data-v="0">沒有危疾</button><button type="button" data-v="300000">30 萬</button>
+        <button type="button" data-v="500000">50 萬</button><button type="button" data-v="1000000">100 萬</button>
+        <button type="button" data-v="2000000">200 萬</button><button class="dunno" type="button" data-v="unknown">不知道</button>
+      </div>
+      <nav class="nav"><button class="btn ghost" data-go="6" type="button">← 上一題</button><button class="btn main" data-next="7" type="button">查看結果 →</button></nav>
+    </section>
+
+    <!-- 8 結果 -->
+    <section class="step" data-step="8">
+      <div class="q-no">您的測試結果</div>
+      <h2 class="verdict" id="r-verdict"></h2>
+
+      <div class="sea" id="r-sea" aria-hidden="true">
+        <svg viewBox="0 -46 640 376" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#2E3A40" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M-20 244 Q30 226 80 244 T180 244 T280 244 T380 244 T480 244 T580 244 T680 244 V350 H-20 Z" fill="#DCE6E9" stroke="#4F6D7A" stroke-width="5" />
+            <g class="boat">
+              <g fill="#fff">
+                <rect x="252" y="76" width="136" height="24" rx="6" class="pol p4" />
+                <rect x="244" y="52" width="136" height="24" rx="6" class="pol p3" fill="#F3E3CF" />
+                <rect x="256" y="28" width="136" height="24" rx="6" class="pol p2" />
+                <rect x="248" y="4" width="136" height="24" rx="6" class="pol p1" fill="#F3E3CF" />
+              </g>
+              <path d="M226 152 L320 100 L414 152 Z" fill="#C97B5A" />
+              <rect x="246" y="152" width="148" height="70" fill="#fff" />
+              <rect x="266" y="168" width="32" height="30" fill="#FFD25E" stroke-width="6" />
+              <rect x="342" y="168" width="32" height="30" fill="#FFD25E" stroke-width="6" />
+              <rect x="307" y="176" width="26" height="46" fill="#F3E3CF" stroke-width="6" />
+              <path d="M184 222 H456 L424 284 Q420 292 410 292 H230 Q220 292 216 284 Z" fill="#4F6D7A" />
+            </g>
+            <path d="M-20 272 Q30 254 80 272 T180 272 T280 272 T380 272 T480 272 T580 272 T680 272 V350 H-20 Z" fill="#C6D6DB" stroke="#4F6D7A" stroke-width="5" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="res" id="r-load">
+        <div class="res-n">每月保費上限</div>
+        <div class="res-v" id="r-cap"></div>
+        <div class="meter" id="r-meter"><i></i><em></em></div>
+        <p id="r-cap-p"></p>
+        <div class="press" id="r-press">
+          <div class="res-n">現金流壓力，全年保費相當於</div>
+          <p class="press-v"><b id="r-months"></b>生活費</p>
+          <div class="cal" id="r-cal" aria-hidden="true"></div>
+          <p id="r-press-p"></p>
+        </div>
+      </div>
+
+      <div class="res" id="r-tilt">
+        <div class="res-n" id="r-tilt-n"></div>
+        <div class="res-v" id="r-gap"></div>
+        <p class="case" id="r-case"></p>
+        <dl class="sum" id="r-sum"></dl>
+        <p id="r-gap-p"></p>
+      </div>
+
+      <details class="split adjust">
+        <summary>調整假設，再次測試</summary>
+        <div data-status="work">
+          <p class="panel-t">停工多久？</p>
+          <div class="chips c3" data-opt="months">
+            <button type="button" data-v="6">6 個月</button><button type="button" data-v="12">12 個月</button><button type="button" data-v="24">24 個月</button>
+          </div>
+        </div>
+        <p class="panel-t">最少保留多少個月的必要開支？</p>
+        <div class="chips c3" data-opt="floorMonths">
+          <button type="button" data-v="3">3 個月</button><button type="button" data-v="6">6 個月</button><button type="button" data-v="12">12 個月</button>
+        </div>
+        <div id="bill-box">
+          <p class="panel-t">選擇哪一種大病測試？</p>
+          <p class="hint tight">私家醫院參考收費，資料來源列於頁底。</p>
+          <div class="cases" data-opt="bill">
+            <button type="button" data-v="230000" data-name="乳癌手術"><span>乳癌手術</span><b>23 萬</b></button>
+            <button type="button" data-v="360000" data-name="肺癌手術"><span>肺癌手術</span><b>36 萬</b></button>
+            <button type="button" data-v="400000" data-name="肺癌標靶藥（一年）"><span>肺癌標靶藥（一年）</span><b>40 萬</b></button>
+            <button type="button" data-v="650000" data-name="中風血栓移除手術"><span>中風血栓移除手術</span><b>65 萬</b></button>
+            <button type="button" data-v="750000" data-name="肺癌手術及標靶藥"><span>肺癌手術及標靶藥</span><b>75 萬</b></button>
+            <button type="button" data-v="1100000" data-name="癌症免疫治療（一年）"><span>癌症免疫治療（一年）</span><b>110 萬</b></button>
+          </div>
+        </div>
+        <label class="tog"><input type="checkbox" id="opt-two" /><span>假設夫婦二人同年住院</span></label>
+        <label class="tog"><input type="checkbox" id="opt-double" /><span>假設日後保費增加一倍</span></label>
+      </details>
+
+      <div class="todo" id="r-todo">
+        <p class="todo-t">尚待查證的資料</p>
+        <ul id="r-todo-list"></ul>
+      </div>
+
+      <div class="cta">
+        <p class="cta-t" id="r-ask"></p>
+        <p class="cta-s" id="r-offer">我會免費查看一張「保障一覽表」，<br>並回覆一頁結果，無須見面。</p>
+        <ol class="how">
+          <li><b>複製以下結果</b>
+            <pre id="r-text"></pre>
+            <button class="btn main" id="copy" type="button">複製結果</button>
+          </li>
+          <li><b>開啟私訊，貼上結果</b>
+            <a class="btn ig" href="https://ig.me/m/silverbook.hk" target="_blank" rel="noopener">開啟 IG 私訊</a>
+            <a class="btn fb" href="https://m.me/silverbook.hk" target="_blank" rel="noopener">開啟 Facebook 私訊</a>
+          </li>
+          <li id="r-photo"><b>拍攝「保障一覽表」，一併傳送</b>
+            <p>請先遮蓋姓名、身份證號碼、保單號碼及地址。</p>
+          </li>
+        </ol>
+        <p class="note tight">計算結果僅供參考，並不構成任何投保建議。</p>
+        <a class="btn wa" id="share-wa" href="#" target="_blank" rel="noopener">WhatsApp 轉發給家人</a>
+        <button class="btn ghost" data-go="1" type="button">重新測試</button>
+      </div>
+
+      <details class="facts">
+        <summary>計算方法及假設</summary>
+        <ul>
+          <li><b>每月保費上限</b>　在職人士採用每月實際收入的 10%，同時不會超過收入減去必要開支後的餘額。退休人士採用收入減去必要開支後的餘額。10% 屬於常用的經驗法則，並非官方標準。上限只供檢查，無須用盡。</li>
+          <li><b>大病後剩餘現金</b>　即時可用現金，加上危疾賠償，減去醫保自付費用及超出賠償上限的部分，再計算測試期內的收入、必要開支及保費。</li>
+          <li><b>現金流壓力</b>　全年保費除以每月必要開支，得出相當於多少個月的生活費。這個數字用作比較，並沒有官方標準。</li>
+          <li><b>醫療帳單</b>　以下均為私家醫院參考收費，並非報價，實際收費視乎病情。帳單扣除自付費用後，如仍然超出賠償上限，餘額需要自己支付。部分醫保另設分項上限，實際需要支付的金額可能更多。</li>
+          <li><b>乳癌手術 23 萬、肺癌手術 36 萬</b>　2025 年普通病房總收費中位數，分別為 $225,091（乳房切除術）及 $356,383（胸腔鏡肺葉切除術）。<a href="https://www.hksh.com/f/page/3657/Reference%20Charges%20for%20Common%20Procedures%20in%20Pilot%20Scheme.pdf" target="_blank" rel="noopener">查看養和醫院帳單統計</a></li>
+          <li><b>肺癌標靶藥 40 萬</b>　按照每月約 $33,000 計算 12 個月。<a href="https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60239851/%E8%97%A5%E5%83%B9%E8%B2%B4-%E8%82%BA%E7%99%8C%E8%97%A5%E9%A6%99%E6%B8%AF%E8%B2%B4%E5%85%A7%E5%9C%B05%E5%80%8D-%E9%97%9C%E6%B3%A8%E7%B5%84-%E6%B8%AF%E5%BA%9C%E6%9C%89%E5%86%87%E9%AD%84%E5%8A%9B%E5%90%8C%E8%97%A5%E5%BB%A0%E5%82%BE" target="_blank" rel="noopener">查看 2025 年 5 月報道</a></li>
+          <li><b>肺癌手術加一年標靶藥 75 萬</b>　把以上兩項相加，並非單一帳單。是否需要服藥，由醫生決定。</li>
+          <li><b>中風血栓移除手術 65 萬</b>　手術收費約 14 萬至 65 萬，測試採用最高金額。未有包括病房及巡房費用。<a href="https://www.hksh.com/f/pamphlets/2936/Patient%20Information%20on%20Acute%20Stroke%20Activation%20Programme%20%28ASAP%29-TC.pdf" target="_blank" rel="noopener">查看養和醫院中風治療收費</a></li>
+          <li><b>癌症免疫治療 110 萬</b>　按照每次約 6 萬至 7 萬、一年約 17 次計算，即約 102 萬至 119 萬。<a href="https://health.hkej.com/health/article/4057674/%E7%99%8C%E7%97%87%E5%85%8D%E7%96%AB%E6%B2%BB%E7%99%82%E8%B2%BB%E7%94%A8%E5%B9%BE%E9%8C%A2%E4%B8%80%E6%96%87%E7%9C%8B%E6%B8%85%E5%85%8D%E7%96%AB%E6%B2%BB%E7%99%82%E5%8E%9F%E7%90%86%E8%B2%BB%E7%94%A8%E5%8F%8A%E8%B3%87%E5%8A%A9%E8%B3%87%E6%A0%BC" target="_blank" rel="noopener">查看 2025 年 4 月報道</a></li>
+          <li><b>癌症藥物的分項上限</b>　自願醫保標準計劃的標靶治療、免疫治療、化療及電療，每年合共最多賠償 $80,000，測試未有計算這項限制。<a href="https://www.vhis.gov.hk/doc/tc/information_centre/c_standard_plan_template.pdf" target="_blank" rel="noopener">查看政府保單範本</a></li>
+          <li><b>停工收入</b>　在職人士假設停工期間完全沒有收入，未有計算有薪病假、公司福利或配偶收入。退休人士假設收入維持不變。</li>
+          <li><b>生活底線</b>　預設保留 6 個月必要開支，可以自行調整。</li>
+          <li><b>不知道的項目</b>　保費、自付費用及危疾賠償暫時以 $0 計算，賠償上限則假設足夠支付帳單。實際結果可能較好或較差。</li>
+          <li><b>沒有醫保</b>　假設入住公立醫院，未有計算醫療費用。如入住私家醫院，實際需要的現金可能更多。</li>
+          <li><b>未有計算的項目</b>　保單的賠償上限、不保事項、等候期及個別條款，均需要查看保單才能確定。</li>
+        </ul>
+        <p class="note">更改或取消保單前，請先核對條款及健康狀況。新保單未獲批核前，請勿取消現有保單。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">© 銀髮安心簿 · <a href="https://www.instagram.com/silverbook.hk/" target="_blank" rel="noopener">IG</a> · <a href="https://www.facebook.com/silverbook.hk/" target="_blank" rel="noopener">Facebook</a> @silverbook.hk · <a href="../privacy-policy.html">私隱政策</a></footer>
+  <script src="calc.js"></script>
+  <script src="balance.js"></script>
+</body>
+</html>
